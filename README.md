@@ -5,7 +5,7 @@ Anything left out is listed below.
 
 ## Contents
 
-- `Main.dc.html`
+- `index.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
 - `style.css`
 - `_runtime/` — what runs the pages in a browser; not part of the design
