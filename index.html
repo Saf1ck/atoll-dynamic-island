@@ -1,636 +1,717 @@
 <!doctype html>
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<title>Atoll — Dynamic Island для Windows</title>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
-<!-- Все стили сайта лежат в style.css -->
-<link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atoll — Dynamic Island для Windows</title>
+  <script src="./_runtime/react.js"></script>
+  <script src="./_runtime/react-dom.js"></script>
+  <script src="./_runtime/support.js"></script>
+  <!-- Все стили сайта лежат в style.css -->
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
-</helmet>
+  <x-dc>
+    <helmet>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+    </helmet>
 
-<div class="page">
+    <div class="page">
 
-  <!-- ===== ШАПКА ===== -->
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Atoll">
-      <span class="brand__mark"><span class="brand__ring"><span class="brand__dot"></span></span></span>
-      <span class="brand__name">Atoll</span>
-    </a>
-    <nav class="site-nav" aria-label="Разделы">
-      <a class="nav-link" href="#features">Возможности</a>
-      <a class="nav-link" href="#new">Что нового</a>
-      <a class="nav-link" href="#themes">Темы</a>
-      <a class="nav-link" href="#privacy">Приватность</a>
-      <a class="nav-link" href="#install">Установка</a>
-      <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows">GitHub</a>
-    </nav>
-  </header>
-
-  <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
-  <section class="hero" id="top">
-    <div class="hero__layout">
-
-      <div class="hero__text">
-        <div class="badge"><span class="badge__dot"></span>Обновление 1.7 · Dynamic Island для Windows</div>
-        <h1 class="hero__title">Atoll</h1>
-        <p class="hero__tagline"><span class="tagline--gray">Остров стал</span> <span class="tagline--green">умнее</span> <span class="tagline--gray">и</span> <span class="tagline--amber">красивее.</span></p>
-        <p class="hero__lead">Остров как на iPhone, только на компьютере. Музыка со словами песен, погода, таймеры, скриншоты с распознаванием текста, чат с нейросетями, заметки, календарь и маленький персонаж, который живёт в пилюле.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="https://github.com/Fuwni/dynamic-island-windows/releases/latest">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07080c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-            Скачать для Windows
-          </a>
-          <a class="btn btn--ghost" href="https://github.com/Fuwni/dynamic-island-windows">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"></path><path d="M16 6l6 6-6 6"></path></svg>
-            Исходный код
-          </a>
-        </div>
-        <p class="hero__meta">Бесплатно · Windows 10 и 11 · Открытый код, MIT</p>
-      </div>
-
-      <!-- Макеты острова справа от заголовка -->
-      <div class="hero__demo">
-        <div class="notice-row float-a">
-          <div class="notice">
-            <span class="notice__icon notice__icon--caps">abc</span>
-            <span class="notice__text">Caps Lock включён</span>
-          </div>
-          <div class="notice notice--lang">
-            <span class="notice__icon notice__icon--kbd">
-              <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#c6cad2" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2.5"></rect><path d="M5 5h.01M9 5h.01M13 5h.01M6 9h8"></path></svg>
-            </span>
-            <span class="notice__lang"><span class="notice__lang-code">EN</span><span class="notice__lang-name">English</span></span>
-          </div>
-        </div>
-
-        <div class="island float-b">
-          <span class="island__face" aria-hidden="true"><span class="island__eye"></span><span class="island__eye"></span></span>
-          <span class="island__cover" aria-hidden="true"></span>
-          <span class="island__time">21:16</span>
-          <span class="island__bars" aria-hidden="true"><span class="island__bar"></span><span class="island__bar"></span><span class="island__bar"></span><span class="island__bar"></span></span>
-        </div>
-
-        <div class="panel">
-          <div class="panel__bar">
-            <span class="panel__pages" aria-hidden="true"><span class="panel__page panel__page--active"></span><span class="panel__page"></span><span class="panel__page"></span><span class="panel__page"></span></span>
-            <span class="panel__title">Настройки</span>
-            <span class="panel__time">21:16</span>
-          </div>
-          <div class="panel__body">
-            <div class="panel__nav">
-              <span class="panel__nav-item">Внешний вид</span>
-              <span class="panel__nav-item">Персонаж</span>
-              <span class="panel__nav-item">Главная</span>
-              <span class="panel__nav-item panel__nav-item--active">Поведение</span>
-              <span class="panel__nav-item">Действия</span>
-              <span class="panel__nav-item">ИИ-агенты</span>
-            </div>
-            <div class="panel__settings">
-              <sc-for list="{{settingsRows}}" as="r" hint-placeholder-count="6">
-                <div class="setting">
-                  <span class="setting__label">{{r.label}}</span>
-                  <span class="toggle {{r.state}}"><span class="toggle__knob"></span></span>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="chip-row">
-      <sc-for list="{{heroChips}}" as="c" hint-placeholder-count="6">
-        <span class="chip"><span class="dot dot--{{c.tone}}"></span>{{c.label}}</span>
-      </sc-for>
-    </div>
-  </section>
-
-  <!-- ===== НОВОЕ В 1.7: ТЕМЫ-СЕЗОНЫ ===== -->
-  <section class="section section--tight" id="new">
-    <div class="feature-box">
-      <p class="eyebrow eyebrow--rose">Новое в 1.7</p>
-      <h2 class="section__title section__title--md">Темы-сезоны: внутри острова живёт целая сцена</h2>
-      <p class="feature-box__text">Сцены живут по краям и не мешают тексту, а нагрузка почти нулевая.</p>
-      <img class="seasons__shot" src="./assets/7fdd0422f3f6375fddb4a835360e77a6.png" width="429" height="90" alt="Сезонные темы Atoll: Весна, Лето, Осень, Зима">
-      <div class="card-grid card-grid--seasons">
-        <sc-for list="{{seasons}}" as="s" hint-placeholder-count="4">
-          <div class="card card--dark">
-            <div class="card__head"><span class="dot dot--{{s.tone}}"></span><h3 class="card__title">{{s.title}}</h3></div>
-            <p class="card__text">{{s.text}}</p>
-          </div>
+      <!-- ===== Новогодний фон: снегопад ===== -->
+      <div class="snow" aria-hidden="true">
+        <sc-for list="{{flakes}}" as="f" hint-placeholder-count="64">
+          <span class="{{f.cls}}"
+            style="--x: {{f.x}}; --y: {{f.y}}; --size: {{f.size}}; --op: {{f.op}}; --dur: {{f.dur}}; --delay: {{f.delay}}; --sway: {{f.sway}}"></span>
         </sc-for>
       </div>
-      <p class="feature-box__note">Где: Настройки → Внешний вид → Темы</p>
-    </div>
-  </section>
 
-  <!-- ===== НОВОЕ В 1.7: УМНЫЙ ОСТРОВ ===== -->
-  <section class="section" id="smart">
-    <p class="eyebrow eyebrow--green">Новое в 1.7</p>
-    <h2 class="section__title section__title--lg">Умный остров подстраивается под то, что вы делаете</h2>
-    <div class="card-grid card-grid--wide">
-      <sc-for list="{{smart}}" as="s" hint-placeholder-count="4">
-        <div class="card card--dark card--page">
-          <div class="card__head"><span class="dot dot--{{s.tone}}"></span><h3 class="card__title">{{s.title}}</h3></div>
-          <p class="card__text">{{s.text}}</p>
-        </div>
-      </sc-for>
-    </div>
-    <p class="note">Привычки хранятся только у вас на ПК, никуда не отправляются.</p>
-  </section>
+      <!-- ===== Новогодний фон: гирлянды ===== -->
+      <div class="garland" aria-hidden="true">
+        <svg class="garland__svg garland__svg--back" height="64">
+          <rect width="100%" height="64" fill="url(#g-wire)"></rect>
+          <rect class="garland__layer--red" width="100%" height="64" fill="url(#g-red)"></rect>
+          <rect class="garland__layer--amber" width="100%" height="64" fill="url(#g-amber)"></rect>
+          <rect class="garland__layer--green" width="100%" height="64" fill="url(#g-green)"></rect>
+          <rect class="garland__layer--blue" width="100%" height="64" fill="url(#g-blue)"></rect>
+        </svg>
+        <svg class="garland__svg" height="64">
+          <defs>
+            <pattern id="g-wire" width="480" height="64" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 12 Q15 14 30 14.75 T70 22.5 T110 25.9 T150 24.75 T190 19.2 T230 9.2 T270 14.75 T310 22.5 T350 25.9 T390 24.75 T430 19.2 T470 9.2 T480 12"
+                fill="none" stroke="#2b2e36" stroke-width="2"></path>
+            </pattern>
+            <pattern id="g-red" width="480" height="64" patternUnits="userSpaceOnUse">
+              <g fill="#ff4d5e">
+                <circle cx="30" cy="25.75" r="10" opacity="0.22"></circle>
+                <ellipse cx="30" cy="25.75" rx="4" ry="6"></ellipse>
+                <circle cx="190" cy="30.2" r="10" opacity="0.22"></circle>
+                <ellipse cx="190" cy="30.2" rx="4" ry="6"></ellipse>
+                <circle cx="350" cy="36.9" r="10" opacity="0.22"></circle>
+                <ellipse cx="350" cy="36.9" rx="4" ry="6"></ellipse>
+              </g>
+            </pattern>
+            <pattern id="g-amber" width="480" height="64" patternUnits="userSpaceOnUse">
+              <g fill="#ffb03b">
+                <circle cx="70" cy="33.5" r="10" opacity="0.22"></circle>
+                <ellipse cx="70" cy="33.5" rx="4" ry="6"></ellipse>
+                <circle cx="230" cy="20.2" r="10" opacity="0.22"></circle>
+                <ellipse cx="230" cy="20.2" rx="4" ry="6"></ellipse>
+                <circle cx="390" cy="35.75" r="10" opacity="0.22"></circle>
+                <ellipse cx="390" cy="35.75" rx="4" ry="6"></ellipse>
+              </g>
+            </pattern>
+            <pattern id="g-green" width="480" height="64" patternUnits="userSpaceOnUse">
+              <g fill="#3ddc97">
+                <circle cx="110" cy="36.9" r="10" opacity="0.22"></circle>
+                <ellipse cx="110" cy="36.9" rx="4" ry="6"></ellipse>
+                <circle cx="270" cy="25.75" r="10" opacity="0.22"></circle>
+                <ellipse cx="270" cy="25.75" rx="4" ry="6"></ellipse>
+                <circle cx="430" cy="30.2" r="10" opacity="0.22"></circle>
+                <ellipse cx="430" cy="30.2" rx="4" ry="6"></ellipse>
+              </g>
+            </pattern>
+            <pattern id="g-blue" width="480" height="64" patternUnits="userSpaceOnUse">
+              <g fill="#7aa6ff">
+                <circle cx="150" cy="35.75" r="10" opacity="0.22"></circle>
+                <ellipse cx="150" cy="35.75" rx="4" ry="6"></ellipse>
+                <circle cx="310" cy="33.5" r="10" opacity="0.22"></circle>
+                <ellipse cx="310" cy="33.5" rx="4" ry="6"></ellipse>
+                <circle cx="470" cy="20.2" r="10" opacity="0.22"></circle>
+                <ellipse cx="470" cy="20.2" rx="4" ry="6"></ellipse>
+              </g>
+            </pattern>
+            <pattern id="g-stem" width="480" height="64" patternUnits="userSpaceOnUse">
+              <g fill="#2b2e36">
+                <rect x="28" y="14.75" width="4" height="6"></rect>
+                <rect x="68" y="22.5" width="4" height="6"></rect>
+                <rect x="108" y="25.9" width="4" height="6"></rect>
+                <rect x="148" y="24.75" width="4" height="6"></rect>
+                <rect x="188" y="19.2" width="4" height="6"></rect>
+                <rect x="228" y="9.2" width="4" height="6"></rect>
+                <rect x="268" y="14.75" width="4" height="6"></rect>
+                <rect x="308" y="22.5" width="4" height="6"></rect>
+                <rect x="348" y="25.9" width="4" height="6"></rect>
+                <rect x="388" y="24.75" width="4" height="6"></rect>
+                <rect x="428" y="19.2" width="4" height="6"></rect>
+                <rect x="468" y="9.2" width="4" height="6"></rect>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="64" fill="url(#g-wire)"></rect>
+          <rect width="100%" height="64" fill="url(#g-stem)"></rect>
+          <rect class="garland__layer--red" width="100%" height="64" fill="url(#g-red)"></rect>
+          <rect class="garland__layer--amber" width="100%" height="64" fill="url(#g-amber)"></rect>
+          <rect class="garland__layer--green" width="100%" height="64" fill="url(#g-green)"></rect>
+          <rect class="garland__layer--blue" width="100%" height="64" fill="url(#g-blue)"></rect>
+        </svg>
+      </div>
 
-  <!-- ===== НОВОЕ В 1.7: DISCORD ОТДЕЛЬНЫМ ОСТРОВКОМ ===== -->
-  <section class="section" id="discord">
-    <div class="feature-box discord">
-      <div class="discord__text">
-        <p class="eyebrow eyebrow--violet">Новое в 1.7</p>
-        <h2 class="section__title section__title--md">Discord отдельным островком</h2>
-        <p class="feature-box__text">Во время звонка справа от острова появляется маленький островок: кто говорит, сколько длится звонок и кнопка микрофона. А основной остров дальше показывает музыку или время.</p>
-      </div>
-      <div class="discord__stage">
-        <div class="discord__row">
-          <div class="island">
-            <span class="island__face" aria-hidden="true"><span class="island__eye"></span><span class="island__eye"></span></span>
-            <span class="island__cover" aria-hidden="true"></span>
-            <span class="island__time">21:16</span>
-            <span class="island__bars" aria-hidden="true"><span class="island__bar"></span><span class="island__bar"></span><span class="island__bar"></span><span class="island__bar"></span></span>
-          </div>
-          <div class="mini">
-            <span class="mini__avatar" aria-hidden="true">А</span>
-            <span class="mini__info"><span class="mini__name">Алекс</span><span class="mini__time">Звонок 12:34</span></span>
-            <span class="mini__mic" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== НОВОЕ В 1.7: ПЕРЕТАСКИВАНИЕ БЕЗ ЛАГА ===== -->
-  <section class="section">
-    <div class="feature-box drag">
-      <div class="drag__stat"><span class="drag__num">≈3×</span><span class="drag__cap">меньше отставание</span></div>
-      <div class="drag__text">
-        <p class="eyebrow eyebrow--amber">Новое в 1.7</p>
-        <h2 class="section__title section__title--md">Перетаскивание без лага</h2>
-        <p class="feature-box__text">Вы писали, что остров отстаёт от мышки, и это исправлено. Теперь он едет ровно за курсором, отставание стало примерно в 3 раза меньше.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ДЕМО РАЗМЕРА ОСТРОВА ===== -->
-  <section class="section">
-    <div class="feature-box size-demo">
-      <div class="size-demo__text">
-        <p class="eyebrow eyebrow--green">Новое в 1.6</p>
-        <h2 class="section__title section__title--md">Остров под ваш экран</h2>
-        <p class="size-demo__lead">Размер меняется от 80 до 130 процентов. Остров, его тень и окно масштабируются вместе. Подвиньте ползунок и посмотрите.</p>
-
-        <div class="slider">
-          <div class="slider__head">
-            <label class="slider__label" for="size-range">Размер острова</label>
-            <span class="slider__value">{{sizeLabel}}%</span>
-          </div>
-          <!-- value берётся из state.size, поэтому ползунок движется вместе с размером;
-               onInput срабатывает на каждом шаге, а не только при отпускании мыши -->
-          <input id="size-range" class="slider__input" type="range" min="80" max="130" step="1" value="{{sizeValue}}" onInput="{{onSize}}" onChange="{{onSize}}">
-          <div class="slider__scale"><span>80%</span><span>130%</span></div>
-        </div>
-      </div>
-
-      <div class="size-demo__stage">
-        <!-- Масштаб передаётся через CSS-переменную --scale -->
-        <div class="size-demo__pill" style="--scale: {{sizeScale}}">
-          <div class="island">
-            <span class="island__face" aria-hidden="true"><span class="island__eye"></span><span class="island__eye"></span></span>
-            <span class="island__cover" aria-hidden="true"></span>
-            <span class="island__time">21:16</span>
-            <span class="island__bars" aria-hidden="true"><span class="island__bar"></span><span class="island__bar"></span><span class="island__bar"></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ЖИВЫЕ АКТИВНОСТИ ===== -->
-  <section class="section" id="features">
-    <p class="eyebrow eyebrow--amber">В свёрнутом виде</p>
-    <h2 class="section__title section__title--lg">Показывает время и погоду, а когда что-то происходит, оживает</h2>
-    <p class="section__lead">Если активностей несколько, например звонок, музыка и таймер, колесо мыши над пилюлей переключает их. Точки показывают, сколько их сейчас.</p>
-    <div class="card-grid">
-      <sc-for list="{{activities}}" as="a" hint-placeholder-count="6">
-        <div class="card">
-          <div class="card__head"><span class="dot dot--{{a.tone}}"></span><h3 class="card__title">{{a.title}}</h3></div>
-          <p class="card__text">{{a.text}}</p>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <!-- ===== ЧТО НОВОГО ===== -->
-  <section class="section" id="changelog">
-    <p class="eyebrow eyebrow--violet">Обновления</p>
-    <h2 class="section__title section__title--lg">Что нового</h2>
-    <div class="release-grid">
-      <div class="release release--violet release--wide">
-        <div class="release__head"><span class="release__version">1.7</span><span class="release__slogan">Остров стал умнее и красивее.</span></div>
-        <ul class="release__list">
-          <sc-for list="{{new17}}" as="n" hint-placeholder-count="5">
-            <li class="release__item"><strong>{{n.title}}</strong> {{n.text}}</li>
-          </sc-for>
-        </ul>
-      </div>
-      <div class="release release--green">
-        <div class="release__head"><span class="release__version">1.6</span><span class="release__slogan">Твой размер. Твои правила.</span></div>
-        <ul class="release__list">
-          <sc-for list="{{new16}}" as="n" hint-placeholder-count="6">
-            <li class="release__item"><strong>{{n.title}}</strong> {{n.text}}</li>
-          </sc-for>
-        </ul>
-      </div>
-      <div class="release release--blue">
-        <div class="release__head"><span class="release__version">1.5</span><span class="release__slogan">Плавнее. Темы. Codex.</span></div>
-        <ul class="release__list">
-          <sc-for list="{{new15}}" as="n" hint-placeholder-count="6">
-            <li class="release__item"><strong>{{n.title}}</strong> {{n.text}}</li>
-          </sc-for>
-        </ul>
-      </div>
-    </div>
-    <p class="note">Полный список изменений по всем версиям лежит в <a class="link" href="https://github.com/Fuwni/dynamic-island-windows/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
-  </section>
-
-  <!-- ===== СТРАНИЦЫ ОСТРОВА ===== -->
-  <section class="section">
-    <p class="eyebrow eyebrow--rose">В развёрнутом виде</p>
-    <h2 class="section__title section__title--lg">Десять страниц в одном острове</h2>
-    <p class="section__lead">Наведите мышь, и остров раскроется. Уведите, и он свернётся. Перетащите его куда угодно или смахните вверх, чтобы спрятать.</p>
-    <div class="card-grid card-grid--wide">
-      <sc-for list="{{pages}}" as="p" hint-placeholder-count="6">
-        <div class="card card--dark card--page">
-          <h3 class="card__title">{{p.title}}</h3>
-          <p class="card__text">{{p.text}}</p>
-        </div>
-      </sc-for>
-    </div>
-    <p class="note">Ещё есть редактор скриншотов с ручкой, маркером, ластиком, распознаванием и переводом текста. Файл можно перетащить на остров, чтобы поделиться им, сжать в ZIP или конвертировать. В играх и полноэкранном видео остров прячется сам.</p>
-  </section>
-
-  <!-- ===== ТЕМЫ ===== -->
-  <section class="section" id="themes">
-    <div class="themes">
-      <div class="themes__intro">
-        <p class="eyebrow eyebrow--blue">Внешний вид</p>
-        <h2 class="section__title section__title--lg">12 тем и своё фото</h2>
-        <p class="section__lead">Готовые темы меняют цвет, акцент и свечение. Есть онлайн-галерея тем, а фоном острова можно поставить собственную фотографию. Матовое стекло настраивается по оттенку. С версии 1.7 добавились четыре сезонные темы с живыми сценами: весна, лето, осень и зима.</p>
-        <p class="note">Тёмная и светлая тема переключаются сочетанием Ctrl + Alt + T.</p>
-      </div>
-      <div class="themes__grid">
-        <sc-for list="{{themes}}" as="t" hint-placeholder-count="12">
-          <div class="theme theme--{{t.slug}} {{t.kind}}">
-            <div class="theme__card"><span class="theme__pill"><span class="theme__dot"></span></span></div>
-            <p class="theme__name">{{t.name}}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ПЕРСОНАЖИ ===== -->
-  <section class="section">
-    <div class="feature-box">
-      <p class="eyebrow eyebrow--amber">Персонажи</p>
-      <h2 class="section__title section__title--md">Маленький житель пилюли</h2>
-      <p class="feature-box__text">Персонаж следит глазами за курсором, моргает, танцует под музыку и засыпает, когда вас нет. Он подпрыгивает от нажатий, радуется включённым переключателям и печатает вместе с вами. Если нажать на него, покажет одну из семи эмоций.</p>
-      <div class="tag-list tag-list--first">
-        <sc-for list="{{characters}}" as="c" hint-placeholder-count="15">
-          <span class="tag">{{c.name}}</span>
-        </sc-for>
-      </div>
-      <p class="subhead">Семь эмоций</p>
-      <div class="tag-list">
-        <sc-for list="{{emotions}}" as="e" hint-placeholder-count="7">
-          <span class="tag tag--emotion">{{e.name}}</span>
-        </sc-for>
-      </div>
-      <p class="feature-box__note">Рисованный режим двигает персонажей покадрово, по 12 кадров в секунду, с чуть дрожащим чернильным контуром.</p>
-    </div>
-  </section>
-
-  <!-- ===== ГОРЯЧИЕ КЛАВИШИ И НЕЙРОСЕТИ ===== -->
-  <section class="section">
-    <div class="duo">
-      <div class="panel-card">
-        <p class="eyebrow eyebrow--green">Горячие клавиши</p>
-        <h2 class="section__title section__title--sm">Всё под рукой</h2>
-        <div class="shortcut-list">
-          <sc-for list="{{shortcuts}}" as="s" hint-placeholder-count="6">
-            <div class="shortcut">
-              <span class="shortcut__action">{{s.action}}</span>
-              <span class="key">{{s.keys}}</span>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-      <div class="panel-card">
-        <p class="eyebrow eyebrow--violet">Нейросети</p>
-        <h2 class="section__title section__title--sm">Девять ассистентов и два агента</h2>
-        <p class="panel-card__text">В чате прямо на острове работают ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity, Copilot, Le Chat и Qwen. Войдите один раз, ключи API не нужны. Кнопка «Больше места» в чате освобождает место для капчи при входе.</p>
-        <p class="panel-card__text panel-card__text--spaced">Если вы пользуетесь Claude Code или Codex CLI, остров покажет их запросы разрешений с кнопками «Разрешить», «Запретить» и «В терминале» и сообщит, когда работа закончена.</p>
-        <p class="panel-card__hint">Подключение: Настройки → ИИ-агенты → Подключить. Если остров закрыт, агент спросит в терминале, как обычно.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ПРИВАТНОСТЬ ===== -->
-  <section class="section" id="privacy">
-    <p class="eyebrow eyebrow--green">Приватность</p>
-    <h2 class="section__title section__title--lg">Ничего не собирает. Телеметрии нет.</h2>
-    <p class="section__lead">Сеть нужна только функциям, которые вы видите. Распознавание текста, QR-коды, запись экрана и буфер обмена работают на вашем компьютере. Пароли из менеджеров паролей в историю буфера не попадают.</p>
-    <div class="table-wrap">
-      <div class="table">
-        <div class="table__row table__row--head"><span>Функция</span><span>Куда</span><span>Что уходит</span></div>
-        <sc-for list="{{privacyRows}}" as="r" hint-placeholder-count="5">
-          <div class="table__row">
-            <span>{{r.feature}}</span>
-            <span class="table__cell--mono">{{r.where}}</span>
-            <span class="table__cell--soft">{{r.what}}</span>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-    <p class="note">Мост для Claude Code защищён секретным ключом, ссылки открываются только по http и https, а встроенный чат не может запускать программы и скачивать скрипты. Подробности описаны в <a class="link" href="https://github.com/Fuwni/dynamic-island-windows/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-  </section>
-
-  <!-- ===== УСТАНОВКА ===== -->
-  <section class="section" id="install">
-    <div class="install">
-      <p class="eyebrow eyebrow--amber">Установка</p>
-      <h2 class="section__title section__title--lg">Две минуты, права администратора не нужны</h2>
-      <div class="steps">
-        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
-          <div class="step">
-            <span class="step__num">{{s.n}}</span>
-            <h3 class="step__title">{{s.title}}</h3>
-            <p class="step__text">{{s.text}}</p>
-          </div>
-        </sc-for>
-      </div>
-      <div class="install__actions">
-        <a class="btn btn--primary" href="https://github.com/Fuwni/dynamic-island-windows/releases/latest">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07080c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-          Скачать Atoll
+      <!-- ===== Шапка ===== -->
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Atoll">
+          <span class="brand__mark"><span class="brand__ring"><span class="brand__dot"></span></span></span>
+          <span class="brand__name">Atoll</span>
         </a>
-        <span class="install__hint">Есть и портативная версия: распакуйте архив и запустите DynamicIsland.exe.</span>
-      </div>
-      <div class="info-grid">
-        <div class="info-card">
-          <p class="info-card__title">Требования</p>
-          <ul class="info-card__list">
-            <li>Windows 10 (версия 2004 и новее) или Windows 11, 64 бита</li>
-            <li>Microsoft Edge WebView2 Runtime для страницы «Чат». В Windows 11 он уже есть</li>
-            <li>Visual C++ Redistributable 2015–2022 (x64) для записи экрана</li>
-            <li>.NET ставить не нужно, всё уже внутри</li>
-          </ul>
+        <nav class="site-nav" aria-label="Разделы">
+          <a class="nav-link" href="#new">Что нового</a>
+          <a class="nav-link" href="#position">Положения</a>
+          <a class="nav-link" href="#glass">Стекло</a>
+          <a class="nav-link" href="#widgets">Виджеты</a>
+          <a class="nav-link" href="#privacy">Приватность</a>
+          <a class="nav-link" href="#install">Установка</a>
+          <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows">GitHub</a>
+          <a class="nav-link" href="https://t.me/atollisland">Telegram</a>
+        </nav>
+      </header>
+
+      <!-- ===== Первый экран ===== -->
+      <section class="hero" id="top">
+        <div class="hero__layout">
+          <div class="hero__text">
+            <span class="badge"><span class="badge__dot"></span>Обновление 2.3 · Новый год</span>
+            <h1 class="hero__title">Atoll</h1>
+            <p class="hero__tagline"><span class="tagline--gray">Виджеты.</span> <span
+                class="tagline--green">Стекло.</span> <span class="tagline--amber">Свой край.</span></p>
+            <p class="hero__lead">Бесплатный «динамический остров» для Windows: новогоднее настроение, больше 30
+              виджетов в шести размерах, настоящее стекло, музыка прямо в островке и место, которое выбираете вы: у
+              верха, у панели задач или сбоку экрана.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="https://github.com/Fuwni/dynamic-island-windows/releases/latest">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"></path>
+                </svg>
+                Скачать для Windows
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/Fuwni/dynamic-island-windows">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .5a11.5 11.5 0 00-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0012 .5z">
+                  </path>
+                </svg>
+                GitHub
+              </a>
+              <a class="btn btn--ghost" href="https://t.me/atollisland">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 4L3 11l6 2.5L11.5 20l3-4.5L19 19z"></path>
+                </svg>
+                Telegram
+              </a>
+              <a class="btn btn--ghost" href="https://discord.gg/TFpY97nB7A">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path
+                    d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0a13 13 0 0 0-.617-1.25a.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.08.08 0 0 0 .084-.028a14 14 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13 13 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10 10 0 0 0 .372-.292a.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01q.181.149.373.292a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028a19.8 19.8 0 0 0 6.002-3.03a.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418">
+                  </path>
+                </svg>
+                Discord
+              </a>
+
+            </div>
+            <p class="hero__meta">Бесплатно · Windows 10 и 11 · лицензия MIT</p>
+          </div>
+
+          <div class="hero__demo">
+            <div class="scene wall">
+              <div class="island float-b">
+                <span class="island__face"><span class="island__eye"></span><span class="island__eye"></span></span>
+                <span class="island__cover"></span>
+                <span class="island__time">21:40</span>
+                <span class="island__bars"><span class="island__bar"></span><span class="island__bar"></span><span
+                    class="island__bar"></span><span class="island__bar"></span></span>
+              </div>
+              <div class="scene__board">
+                <div class="widget widget--music">
+                  <span class="record"><span class="record__disc"><span class="record__label"></span></span></span>
+                  <span class="widget__meta">
+                    <span class="widget__title">Winter Lights</span>
+                    <span class="widget__sub">Северное сияние</span>
+                  </span>
+                </div>
+                <div class="widget">
+                  <span class="widget__label">Процессор</span>
+                  <div class="widget__big">12%</div>
+                  <svg class="widget__chart" viewBox="0 0 100 40" preserveAspectRatio="none">
+                    <polyline points="0,30 12,26 24,32 36,18 48,22 60,12 72,20 84,14 100,18" fill="none"
+                      stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  </svg>
+                </div>
+                <div class="widget">
+                  <span class="widget__label">Погода</span>
+                  <div class="widget__big">−4°</div>
+                  <span class="widget__sub">Снег, ветер слабый</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="info-card">
-          <p class="info-card__title">Обновление и удаление</p>
-          <ul class="info-card__list">
-            <li>Остров сам сообщит о новой версии, обновление в один клик. Настройки сохраняются</li>
-            <li>Проверка обновлений: Настройки → Поведение → Обновления</li>
-            <li>Удаление за 10 секунд: Настройки → Поведение → «Удалить Atoll» или через «Установленные приложения» в Windows</li>
-            <li>Интерфейс на семи языках: русский, английский, украинский, испанский, немецкий, португальский и китайский</li>
-          </ul>
+
+        <div class="chip-row">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+            <span class="chip"><span class="{{c.dot}}"></span>{{c.label}}</span>
+          </sc-for>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ===== ЧАСТЫЕ ВОПРОСЫ ===== -->
-  <section class="section">
-    <p class="eyebrow eyebrow--blue">Частые вопросы</p>
-    <h2 class="section__title section__title--lg">Если что-то пошло не так</h2>
-    <div class="card-grid card-grid--faq">
-      <sc-for list="{{faq}}" as="f" hint-placeholder-count="5">
-        <div class="card card--dark card--faq">
-          <h3 class="card__title">{{f.q}}</h3>
-          <p class="card__text">{{f.a}}</p>
+      <!-- ===== Новое в 2.3: Новый год ===== -->
+      <section class="section" id="new">
+        <p class="eyebrow eyebrow--rose">Новое в 2.3 · 1 декабря</p>
+        <h2 class="section__title section__title--lg">Новый год в Atoll и виджеты любого размера</h2>
+        <p class="section__lead">Праздничное настроение включается само с 1 декабря по 14 января. Можно оставить его
+          всегда или выключить: Настройки → Внешний вид → Новый год.</p>
+
+        <div class="split section__block">
+          <div class="split__demo">
+            <div class="ny-stage wall">
+              <div class="bulbs"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span
+                  class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span
+                  class="bulb"></span><span class="bulb"></span></div>
+              <div class="island">
+                <span class="snowcap"></span>
+                <span class="island__face island__face--hat"><span class="hat"></span><span
+                    class="island__eye"></span><span class="island__eye"></span></span>
+                <span class="island__cover"></span>
+                <span class="island__time">23:59</span>
+                <span class="island__bars"><span class="island__bar"></span><span class="island__bar"></span><span
+                    class="island__bar"></span><span class="island__bar"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="split__text">
+            <ul class="glass-list">
+              <sc-for list="{{nyPoints}}" as="g" hint-placeholder-count="5">
+                <li class="glass-list__item"><strong>{{g.title}}</strong> {{g.text}}</li>
+              </sc-for>
+            </ul>
+          </div>
         </div>
-      </sc-for>
+        <p class="note">Снегопад на рабочем столе идёт за вашими окнами, и клики проходят сквозь него. На слабом ПК
+          выберите «Лёгкий» снегопад; с облегчённой графикой снега нет совсем.</p>
+
+        <div class="feature-box section__block">
+          <p class="eyebrow eyebrow--amber">Любой виджет в шести размерах</p>
+          <p class="feature-box__text">Карточка на пружине перетекает в новый размер. Если тянуть за уголок, она
+            принимает каждый размер, как только до него дотянулись.</p>
+          <div class="size-demo">
+            <sc-for list="{{sizes}}" as="s" hint-placeholder-count="6">
+              <span class="size-tile" style="--w: {{s.w}}; --h: {{s.h}}">{{s.label}}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <h3 class="section__title section__title--md section__block">Новые сцены времён года</h3>
+        <div class="seasons">
+          <sc-for list="{{seasons}}" as="s" hint-placeholder-count="4">
+            <div class="{{s.cls}}">{{s.name}}</div>
+          </sc-for>
+        </div>
+
+        <div class="card-grid">
+          <sc-for list="{{cards23}}" as="c" hint-placeholder-count="8">
+            <article class="card">
+              <div class="card__head"><span class="{{c.dot}}"></span>
+                <h3 class="card__title">{{c.title}}</h3>
+              </div>
+              <p class="card__text">{{c.text}}</p>
+            </article>
+          </sc-for>
+        </div>
+        <p class="note">Заодно исправлено много мелочей: виджеты, которые переставали обновляться, замерзающий в воздухе
+          снег, нагрузка от снегопада, потерянные строки текста со скриншотов, таймер и секундомер, будильник у
+          полуночи. Волна мыши больше не переключает вкладки открытого острова, как это было в 2.2: списки и страницы
+          прокручиваются.</p>
+      </section>
+
+      <!-- ===== Новое в 2.2: свой край ===== -->
+      <section class="section" id="position">
+        <p class="eyebrow eyebrow--green">Новое в 2.2 · 26 ноября</p>
+        <h2 class="section__title section__title--lg">Остров стоит там, где удобно вам</h2>
+        <p class="section__lead">Три положения, и ни в одном остров не уходит за край экрана: он раскрывается внутрь и,
+          свернувшись, возвращается на своё место.</p>
+
+        <div class="screens">
+          <figure class="screen-fig">
+            <div class="screen wall">
+              <div class="taskbar">
+                <span class="taskbar__pill"><span class="taskbar__eyes"></span><span
+                    class="taskbar__time">21:40</span></span>
+                <span class="taskbar__icons"><span class="taskbar__icon"></span><span class="taskbar__icon"></span><span
+                    class="taskbar__icon"></span><span class="taskbar__icon"></span></span>
+              </div>
+            </div>
+            <figcaption class="screen-fig__caption">У панели задач, на высоте её значков</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <div class="screen wall">
+              <div class="side-col"><span class="side-col__face"></span><span class="side-col__cover"></span><span
+                  class="side-col__time">21:40</span></div>
+            </div>
+            <figcaption class="screen-fig__caption">Сбоку: узкий столбик вдоль края</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <div class="screen wall">
+              <div class="side-open"><span class="side-open__line"></span><span class="side-open__line"></span><span
+                  class="side-open__line"></span><span class="side-open__line"></span></div>
+            </div>
+            <figcaption class="screen-fig__caption">Раскрывается внутрь и за экран не выходит</figcaption>
+          </figure>
+        </div>
+
+        <div class="card-grid">
+          <sc-for list="{{cards22}}" as="c" hint-placeholder-count="4">
+            <article class="card">
+              <div class="card__head"><span class="{{c.dot}}"></span>
+                <h3 class="card__title">{{c.title}}</h3>
+              </div>
+              <p class="card__text">{{c.text}}</p>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ===== Новое в 2.1: стекло ===== -->
+      <section class="section" id="glass">
+        <p class="eyebrow eyebrow--blue">Новое в 2.1 · 24 ноября</p>
+        <h2 class="section__title section__title--lg">Настоящее стекло, а не тёмная панель</h2>
+        <p class="section__lead">Остров и виджеты размывают и преломляют то, что лежит за ними. Картинка фона снимается
+          в отдельном потоке и проступает плавно, без скачков.</p>
+
+        <div class="split section__block">
+          <div class="split__demo">
+            <div class="glass-stage wall">
+              <div class="glass-pill glass-pill--liquid"><span class="dot dot--blue"></span>Жидкое стекло</div>
+              <div class="glass-pill glass-pill--clear"><span class="dot dot--green"></span>Полупрозрачная</div>
+              <div class="glass-pill glass-pill--matte"><span class="dot dot--amber"></span>Матовая</div>
+            </div>
+          </div>
+          <div class="split__text">
+            <ul class="glass-list">
+              <sc-for list="{{glassPoints}}" as="g" hint-placeholder-count="4">
+                <li class="glass-list__item"><strong>{{g.title}}</strong> {{g.text}}</li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <sc-for list="{{stats}}" as="s" hint-placeholder-count="5">
+            <div class="stat">
+              <div class="{{s.numClass}}">{{s.num}}</div>
+              <div class="stat__cap">{{s.cap}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p class="note">Замер: Ryzen 7 2700, жидкое стекло. Цифры по играм из 2.1.1: с полноэкранной игрой впереди
+          остров не снимает экран и не перерисовывается, а после выхода из игры всё возвращается.</p>
+
+        <div class="feature-box section__block">
+          <p class="eyebrow eyebrow--pink">Музыка прямо в островке</p>
+          <p class="feature-box__text">Во вкладке «Музыка» ряд источников и один общий поиск. Сервис открывается своим
+            сайтом внутри острова, с вашим собственным входом, под плеером в одну строку. Свёрнутый остров продолжает
+            играть; пока вы ничего не открыли, ничего не загружается, а через пять минут без музыки плеер закрывается и
+            освобождает память.</p>
+          <div class="tag-list">
+            <sc-for list="{{sources}}" as="t" hint-placeholder-count="8">
+              <span class="tag">{{t.name}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Новое в 2.0: виджеты ===== -->
+      <section class="section" id="widgets">
+        <p class="eyebrow eyebrow--amber">Новое в 2.0 · 20 ноября</p>
+        <h2 class="section__title section__title--lg">Больше 30 виджетов на рабочем столе</h2>
+        <p class="section__lead">Каждый размера S, M или L, встаёт по сетке и раскрывается по нажатию. Можно
+          перекрасить, выбрать акцент и насыщенность стекла, а удачный набор сохранить и вернуть одним нажатием.</p>
+
+        <div class="tag-list">
+          <sc-for list="{{widgetNames}}" as="w" hint-placeholder-count="30">
+            <span class="tag">{{w.name}}</span>
+          </sc-for>
+        </div>
+        <p class="widgets-note">В играх и видео на весь экран виджеты на паузе, а виджет под окнами ничего не считает.
+        </p>
+
+        <h3 class="section__title section__title--md section__block">Интерфейс, который ожил</h3>
+        <div class="card-grid">
+          <sc-for list="{{liveCards}}" as="c" hint-placeholder-count="8">
+            <article class="card">
+              <div class="card__head"><span class="{{c.dot}}"></span>
+                <h3 class="card__title">{{c.title}}</h3>
+              </div>
+              <p class="card__text">{{c.text}}</p>
+            </article>
+          </sc-for>
+        </div>
+        <p class="note">Анимации сделаны по мотивам SmoothUI, Kokonut UI и designbookmark, на тех же таймингах и
+          пружинах. Кроме того, в 2.0 остров двигается как Morph island, у названия песни есть «вес», а FPS показывается
+          только в играх, которые вы выбрали.</p>
+      </section>
+
+      <!-- ===== 2.0.1: надёжность ===== -->
+      <section class="section">
+        <p class="eyebrow eyebrow--rose">2.0.1 · 23 ноября</p>
+        <h2 class="section__title section__title--md">Надёжность и тишина</h2>
+        <div class="card-grid">
+          <sc-for list="{{fixCards}}" as="c" hint-placeholder-count="6">
+            <article class="card">
+              <div class="card__head"><span class="{{c.dot}}"></span>
+                <h3 class="card__title">{{c.title}}</h3>
+              </div>
+              <p class="card__text">{{c.text}}</p>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ===== История версий ===== -->
+      <section class="section section--tight">
+        <p class="eyebrow eyebrow--violet">Версии</p>
+        <h2 class="section__title section__title--md">Как мы дошли до 2.3</h2>
+        <div class="versions">
+          <sc-for list="{{versions}}" as="v" hint-placeholder-count="5">
+            <div class="version">
+              <span class="version__num">{{v.num}}</span>
+              <span class="version__date">{{v.date}}</span>
+              <span class="version__text">{{v.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p class="note">Полный список в <a class="link"
+            href="https://github.com/Fuwni/dynamic-island-windows/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+      </section>
+
+      <!-- ===== Приватность ===== -->
+      <section class="section" id="privacy">
+        <p class="eyebrow eyebrow--green">Приватность</p>
+        <h2 class="section__title section__title--md">Куда ходит интернет и зачем</h2>
+        <p class="section__lead">Сеть нужна только функциям, которые вы сами включили. Подробный список сервисов есть в
+          политике конфиденциальности на GitHub.</p>
+        <div class="table-wrap">
+          <div class="table">
+            <div class="table__row table__row--head"><span>Функция</span><span>Куда идёт запрос</span><span>Что
+                передаётся</span></div>
+            <sc-for list="{{privacyRows}}" as="r" hint-placeholder-count="6">
+              <div class="table__row">
+                <span>{{r.feature}}</span>
+                <span class="table__cell--mono">{{r.host}}</span>
+                <span class="table__cell--soft">{{r.what}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Установка ===== -->
+      <section class="section" id="install">
+        <div class="install">
+          <p class="eyebrow eyebrow--amber">Установка</p>
+          <h2 class="section__title section__title--md">Три шага, и остров на экране</h2>
+          <div class="steps">
+            <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+              <div class="step">
+                <span class="step__num">{{s.n}}</span>
+                <h3 class="step__title">{{s.title}}</h3>
+                <p class="step__text">{{s.text}}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div class="install__actions">
+            <a class="btn btn--primary" href="https://github.com/Fuwni/dynamic-island-windows/releases/latest">Скачать
+              Atoll 2.3</a>
+            <span class="install__hint">Бесплатно, без регистрации</span>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3 class="info-card__title">Требования</h3>
+              <ul class="info-card__list">
+                <sc-for list="{{requirements}}" as="r" hint-placeholder-count="3">
+                  <li>{{r.text}}</li>
+                </sc-for>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card__title">Обновление и удаление</h3>
+              <ul class="info-card__list">
+                <sc-for list="{{lifecycle}}" as="r" hint-placeholder-count="3">
+                  <li>{{r.text}}</li>
+                </sc-for>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Вопросы ===== -->
+      <section class="section section--tight">
+        <p class="eyebrow eyebrow--violet">Вопросы</p>
+        <h2 class="section__title section__title--md">Частые вопросы</h2>
+        <div class="card-grid card-grid--faq">
+          <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+            <article class="card">
+              <h3 class="card__title">{{q.q}}</h3>
+              <p class="card__text">{{q.a}}</p>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ===== Подвал ===== -->
+      <footer class="site-footer">
+        <div class="site-footer__row">
+          <div class="site-footer__brand">
+            <span class="brand__mark brand__mark--small"><span class="brand__ring"><span
+                  class="brand__dot"></span></span></span>
+            <span class="site-footer__text">Atoll 2.3 · MIT License</span>
+          </div>
+          <div class="site-footer__links">
+            <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows">GitHub</a>
+            <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/releases">Релизы</a>
+            <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/blob/main/CHANGELOG.md">Список
+              изменений</a>
+            <a class="nav-link" href="https://t.me/atollisland">Telegram</a>
+            <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/issues">Сообщить об ошибке</a>
+          </div>
+        </div>
+        <p class="disclaimer">Atoll — независимый проект и не связан с Apple Inc. «Dynamic Island» — название,
+          принадлежащее Apple; здесь оно используется только для описания вида приложения.</p>
+      </footer>
+
     </div>
-  </section>
 
-  <!-- ===== ПОДВАЛ ===== -->
-  <footer class="site-footer">
-    <div class="site-footer__row">
-      <div class="site-footer__brand">
-        <span class="brand__mark brand__mark--small"><span class="brand__ring"><span class="brand__dot"></span></span></span>
-        <span class="site-footer__text">Atoll 1.7 · MIT License<br>Сделано с любовью к мелочам</span>
-      </div>
-      <div class="site-footer__links">
-        <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows">GitHub</a>
-        <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/releases">Релизы</a>
-        <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/blob/main/CHANGELOG.md">Список изменений</a>
-        <a class="nav-link" href="https://github.com/Fuwni/dynamic-island-windows/issues">Сообщить об ошибке</a>
-      </div>
-    </div>
-    <p class="disclaimer">«Dynamic Island» — название Apple. Atoll не связан с Apple и не распространяется от её имени.</p>
-  </footer>
-
-</div>
-</x-dc>
-
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6600}}'>
-/*
-  Логика страницы. Весь текст и данные списков лежат здесь, внешний вид — в style.css.
-  Интерактивна только демонстрация размера острова: ползунок хранит число в state.size.
-*/
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8800}}'>
 class Component extends DCLogic {
   renderVals() {
-    // Текущий размер острова в процентах (по умолчанию 100)
-    const size = this.state && this.state.size ? this.state.size : 100;
-
-    // Строка настроек: переключатель включён или выключен
-    const setting = (label, on) => ({ label: label, state: on ? 'is-on' : 'is-off' });
-
-    // Тема: slug задаёт класс theme--<slug> в style.css, kind — светлая или тёмная плитка
-    const theme = (name, slug, light) => ({ name: name, slug: slug, kind: light ? 'is-light' : 'is-dark' });
+    // Снегопад: 64 хлопьев с повторяемыми «случайными» значениями (одинаковы при каждой отрисовке)
+    let seed = 20261231;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const flakes = [];
+    for (let i = 0; i < 64; i++) {
+      const dur = 11 + rnd() * 14;
+      const size = 2 + rnd() * 4;
+      flakes.push({
+        cls: i % 2 ? 'flake flake--extra' : 'flake',
+        x: (rnd() * 100).toFixed(1) + '%',
+        y: (rnd() * 100).toFixed(0) + 'vh',
+        size: size.toFixed(1) + 'px',
+        op: (0.35 + rnd() * 0.5).toFixed(2),
+        dur: dur.toFixed(1) + 's',
+        delay: '-' + (rnd() * dur).toFixed(1) + 's',
+        sway: ((rnd() - 0.5) * 80).toFixed(0) + 'px'
+      });
+    }
 
     return {
-      // ---- Ползунок размера ----
-      sizeValue: size,
-      sizeLabel: size,
-      sizeScale: (size / 100).toFixed(2),
-      onSize: (event) => {
-        const value = Number(event.target.value);
-        this.setState({ size: value });
-      },
+      flakes,
 
-      // ---- Макет настроек в первом экране ----
-      settingsRows: [
-        setting('Раскрывать при наведении', false),
-        setting('Закрепить на месте (не перетаскивать)', true),
-        setting('Показывать Caps Lock', true),
-        setting('Показывать смену раскладки', true),
-        setting('Скрывать остров на скриншотах и демонстрации экрана', true),
-        setting('Прятать в играх и полноэкранном режиме', true)
+      chips: [
+        { dot: 'dot dot--rose', label: 'Новый год' },
+        { dot: 'dot dot--green', label: '30+ виджетов' },
+        { dot: 'dot dot--blue', label: 'Живое стекло' },
+        { dot: 'dot dot--pink', label: 'Музыка в островке' },
+        { dot: 'dot dot--amber', label: 'У панели задач и сбоку' }
       ],
 
-      // ---- Чипы под первым экраном (tone = цвет точки из style.css) ----
-      heroChips: [
-        { label: 'Темы-сезоны', tone: 'pink' },
-        { label: 'Умный остров', tone: 'green' },
-        { label: 'Discord отдельным островком', tone: 'violet' },
-        { label: 'Перетаскивание без лага', tone: 'amber' },
-        { label: 'Размер 80–130%', tone: 'blue' },
-        { label: 'Закрепить', tone: 'rose' }
+      nyPoints: [
+        { title: 'Гирлянда.', text: 'Огоньки, мишура, цветные лампы или звёзды вокруг свёрнутого острова, в том числе на панели задач.' },
+        { title: 'Снег.', text: 'Падает на рабочем столе и оседает на острове: расползается вширь, когда он растёт, осыпается, когда сужается или если его встряхнуть.' },
+        { title: 'Иней и шапки.', text: 'Иней на краях в мороз, шапки Деда Мороза у всех питомцев и три новых питомца: Дед Мороз, олень и эльф.' },
+        { title: 'Звуки и салют.', text: 'Бубенцы при открытии острова в декабре и салют в полночь 1 января.' },
+        { title: 'Тема и виджет.', text: 'Новогодняя тема оформления и виджет «Ёлка».' }
       ],
 
-      // ---- Живые активности ----
-      activities: [
-        { title: 'Музыка', text: 'Обложка и эквалайзер. По желанию строка песни прямо в пилюле, как в караоке.', tone: 'pink' },
-        { title: 'Таймер, помодоро, секундомер', text: 'Кольцо прогресса и обратный отсчёт.', tone: 'amber' },
-        { title: 'Загрузки', text: 'Имя файла и скорость. Когда загрузка закончится, остров скажет.', tone: 'blue' },
-        { title: 'Календарь', text: '«Созвон · через 12 мин» и напоминание за 10 минут до события.', tone: 'green' },
-        { title: 'Discord', text: 'Во время звонка справа от острова появляется отдельный островок: кто говорит, сколько длится звонок и кнопка микрофона.', tone: 'violet' },
-        { title: 'Не беспокоить', text: 'Показывает, сколько осталось тишины.', tone: 'gray' },
-        { title: 'Игровой режим', text: 'CPU, GPU и RAM вместо полного скрытия. Если нужно, пилюля показывает FPS игры.', tone: 'red' },
-        { title: 'Микрофон и камера', text: 'Оранжевая и зелёная точки, как на iPhone, когда что-то их использует.', tone: 'orange' },
-        { title: 'Сообщения', text: 'Telegram, Discord и Viber всплывают на острове со счётчиком непрочитанных.', tone: 'green' },
-        { title: 'Claude Code и Codex', text: 'Запросы разрешений с кнопками «Разрешить» и «Запретить». Когда агент закончил, остров сообщит.', tone: 'coral' }
+      sizes: [
+        { w: 1, h: 1, label: '1×1' }, { w: 2, h: 1, label: '2×1' }, { w: 1, h: 2, label: '1×2' },
+        { w: 2, h: 2, label: '2×2' }, { w: 3, h: 2, label: '3×2' }, { w: 2, h: 3, label: '2×3' }
       ],
 
-      // ---- Темы-сезоны (1.7) ----
       seasons: [
-        { title: 'Весна', text: 'Внизу покачиваются цветы, падают лепестки.', tone: 'pink' },
-        { title: 'Лето', text: 'Море с волнами, закат и пляжный зонтик, который время от времени уносит ветром.', tone: 'blue' },
-        { title: 'Осень', text: 'Кружатся разноцветные листья, тёплый свет и чашка чая с паром.', tone: 'orange' },
-        { title: 'Зима', text: 'Уютное окно, за ним идёт снег, на подоконнике мерцает свеча.', tone: 'ice' }
+        { cls: 'season season--spring', name: 'Весна — сакура' },
+        { cls: 'season season--summer', name: 'Лето — закат над морем' },
+        { cls: 'season season--autumn', name: 'Осень — кленовые листья' },
+        { cls: 'season season--winter', name: 'Зима — северное сияние' }
       ],
 
-      // ---- Умный остров (1.7) ----
-      smart: [
-        { title: 'Открывается сразу на нужном', text: 'Идёт таймер, и остров открывается на таймере. Вы в звонке, и он открывается на звонке. Только что что-то скопировали, и он покажет буфер.', tone: 'green' },
-        { title: 'Запоминает ваши привычки', text: 'Видит, какие вкладки вы открываете в какое время, и сам их предлагает. Утром погода, вечером музыка, как у вас.', tone: 'violet' },
-        { title: 'Не мешает, пока вы печатаете', text: 'Остров не выскакивает под курсором, а сообщения ждут паузы.', tone: 'amber' },
-        { title: 'Бережёт ноутбук', text: 'Когда заряд падает до 20%, остров сам включает облегчённую графику.', tone: 'blue' }
+      cards23: [
+        { dot: 'dot dot--blue', title: 'Виджет «Папка»', text: 'Перетащите на него приложения, ярлыки, файлы или папки, и они всегда под рукой.' },
+        { dot: 'dot dot--violet', title: 'Свой вид у каждого виджета', text: 'Картинка фоном, скругление углов, размер и шрифт текста, светящийся край. Стекло виджетов на живых обоях Wallpaper Engine показывает настоящие обои за ними.' },
+        { dot: 'dot dot--purple', title: 'Остров плавнее', text: 'Старая страница уплывает, пока появляется новая, тень светится цветом обложки, а нажатие проминает остров прямо под курсором.' },
+        { dot: 'dot dot--red', title: 'Будильник не пропустишь', text: 'Звонок повторяется минуту, даже при выключенных звуках острова, и даже когда остров скрыт. На карточке «Отложить» и «Выключить».' },
+        { dot: 'dot dot--green', title: 'Календарь правильно считает повторы', text: '31-е число, «первый понедельник», 29 февраля, «по будням», серии, начатые годы назад, перенесённые и отменённые встречи, часовые пояса. Кнопка «войти» держится до конца созвона.' },
+        { dot: 'dot dot--amber', title: 'Напоминания понимают больше', text: '«Через 2 месяца», «завтра 9.05», «14.30», «3pm». Пропущенное, пока ПК спал, приходит позже как «Пропущено напоминание».' },
+        { dot: 'dot dot--ice', title: 'Настройки разложены заново', text: 'Девять вкладок с подписанными группами. Новые «Основные» (язык, обновления, автозапуск) и «Уведомления», а всё новогоднее лежит во «Внешнем виде».' }
       ],
 
-      // ---- Что нового ----
-      new17: [
-        { title: 'Темы-сезоны.', text: 'Весна, лето, осень и зима: внутри острова живёт целая сцена, а нагрузка почти нулевая. Настройки → Внешний вид → Темы.' },
-        { title: 'Умный остров.', text: 'Открывается сразу на нужном: таймер, звонок или буфер. Запоминает, какие вкладки вы открываете в какое время, и сам их предлагает.' },
-        { title: 'Не мешает при печати.', text: 'Пока вы печатаете, остров не выскакивает под курсором, а сообщения ждут паузы. На ноутбуке при 20% заряда он сам включает облегчённую графику.' },
-        { title: 'Discord отдельным островком.', text: 'Во время звонка справа появляется маленький островок: кто говорит, сколько длится звонок и кнопка микрофона.' },
-        { title: 'Перетаскивание без лага.', text: 'Остров едет ровно за курсором, отставание стало примерно в 3 раза меньше.' }
-      ],
-      new16: [
-        { title: 'Размер 80–130%.', text: 'Остров, его тень и окно масштабируются вместе.' },
-        { title: 'Закрепить на месте.', text: 'Остров нельзя случайно утащить или смахнуть.' },
-        { title: 'Скрытие в выбранных программах.', text: 'Укажите игру в окне или приложение для звонков, и остров спрячется, пока они на переднем плане.' },
-        { title: 'Скрывать на скриншотах и демонстрации экрана.', text: 'Включено по умолчанию. Если выключить, остров будет виден в записи и в Zoom или Discord, но матовое стекло станет сплошным.' },
-        { title: 'Caps Lock и раскладка.', text: 'Короткое уведомление, когда Caps Lock включается или выключается и когда меняется язык ввода. Каждое можно отключить.' },
-        { title: 'Заметки.', text: 'Длинный текст вставляется целиком, у каждой заметки есть кнопки копирования и удаления.' },
-        { title: 'VPN в один клик.', text: 'Если в Windows нет VPN-профиля, откроется ваше приложение: Happ, Hiddify, v2rayN, AmneziaVPN, Outline, WireGuard и другие.' }
-      ],
-      new15: [
-        { title: 'Плавнее.', text: 'Открытие и закрытие идут ровно в 60 кадров, перетаскивание не отстаёт от мыши. Для слабых ПК есть облегчённая графика, она включается сама, если анимации тормозят.' },
-        { title: 'Музыка.', text: 'Волна под треком, повтор в любом плеере, избранное с сердечком и поддержка приложения Яндекс Музыка.' },
-        { title: 'Несколько активностей сразу.', text: 'Колесо мыши над пилюлей переключает звонок, музыку и таймер.' },
-        { title: 'Ctrl + Alt + O открывает остров.', text: 'Сочетание можно сменить. Esc или клик в сторону сворачивает его.' },
-        { title: '12 тем, галерея и своё фото.', text: 'Готовые темы, онлайн-галерея и собственное фото в качестве фона острова.' },
-        { title: 'Codex и 9 нейросетей.', text: 'Запросы Codex CLI на острове, как у Claude Code. В чате девять ассистентов.' },
-        { title: 'Безопаснее.', text: 'Пароли из менеджеров не попадают в историю буфера, а встроенный чат не скачивает программы и скрипты.' }
+      cards22: [
+        { dot: 'dot dot--green', title: 'Не уходит за край экрана', text: 'Прижатый к краю или стоящий низко, остров раскрывается внутрь и, свернувшись, возвращается на своё место. Выбранное вами место не сдвигается, а при перетаскивании остров мягко упирается в край.' },
+        { dot: 'dot dot--amber', title: 'Сбоку', text: 'Настройки → Внешний вид → «Сбоку» или меню острова → Положение. Узкий столбик вдоль края, всё внутри стоит ровно. Отпустите его на другой половине экрана, и он перейдёт на ту сторону.' },
+        { dot: 'dot dot--blue', title: 'В панели задач', text: 'Пилюля встаёт на высоте значков, сначала в свободную часть слева. Раскрываясь, поднимается над панелью, так что «Пуск» и значки остаются свободными. Понимает панель, которая сама прячется, и панель сверху или сбоку.' },
+        { dot: 'dot dot--purple', title: 'Выезжает из своего края', text: 'Когда остров появляется, прячется или уходит на другой экран, он выезжает из своего края: вверх из панели задач, вправо с левого края, влево с правого.' }
       ],
 
-      // ---- Десять страниц развёрнутого острова ----
-      pages: [
-        { title: 'Главная', text: 'Скриншот области или экрана, текст с экрана, QR-код, пипетка, запись экрана. Мини-плеер, погода и ваши любимые приложения одной строкой.' },
-        { title: 'Музыка', text: 'Любой плеер из окна громкости Windows: Spotify, Яндекс Музыка, браузеры, AIMP. Перемотка, громкость плеера, повтор, избранное и слова песен из LRCLIB.' },
-        { title: 'Погода', text: 'Впишите город: компас ветра, влажность, давление, солнце на дуге, УФ, осадки и прогноз по часам. Ключи не нужны.' },
-        { title: 'Чат', text: 'ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity, Copilot, Le Chat и Qwen прямо в острове.' },
-        { title: 'Таймер', text: 'Таймер, помодоро, который умеет включать «Не беспокоить», и секундомер.' },
-        { title: 'Буфер', text: 'Последние 30 скопированных текстов, картинок и файлов. Полка для файлов и инструменты текста: раскладка, регистр, транслит. Хранится только в памяти.' },
-        { title: 'Заметки', text: 'Enter сохраняет, Shift + Enter переносит строку. Длинную заметку можно открыть целиком.' },
-        { title: 'Календарь', text: 'Напоминания словами: «18:30», «завтра 9:00», «через 20 мин». Google, Outlook и Яндекс Календарь подключаются по секретной ICS-ссылке.' },
-        { title: 'Система', text: 'Нагрузка CPU, GPU и RAM, Wi-Fi, Bluetooth, режим «в самолёте», VPN, батарея, блокировка, сон, перезагрузка и «Не беспокоить» на 30 минут, час или два.' },
-        { title: 'Настройки', text: 'Внешний вид, персонаж, главная, поведение, действия и ИИ-агенты. Ещё командная строка по Alt + Space: программы, сайты, поиск, действия.' }
+      glassPoints: [
+        { title: 'Линза на видеокарте.', text: 'Преломление у края считает шейдер, а не процессор. Вид тот же, нагрузки меньше.' },
+        { title: 'Не пропадает при перетаскивании.', text: 'Фон стоит на месте, пока вы двигаете остров: стекло видно в 98 % кадров.' },
+        { title: 'Две новые темы.', text: '«Полупрозрачная» показывает фон как есть под тоном, без единого снимка экрана. «Матовая» — сильно размытое стекло. У каждой своя «Плотность стекла».' },
+        { title: 'Тон следит за фоном.', text: 'Над светлой страницей тёмное стекло становится плотнее ровно настолько, чтобы читался текст.' }
       ],
 
-      // ---- 12 тем (цвета каждой темы описаны в style.css) ----
-      themes: [
-        theme('Полночь', 'midnight', false),
-        theme('Графит', 'graphite', false),
-        theme('Океан', 'ocean', false),
-        theme('Лес', 'forest', false),
-        theme('Закат', 'sunset', false),
-        theme('Роза', 'rose', false),
-        theme('Лаванда', 'lavender', false),
-        theme('Неон', 'neon', false),
-        theme('Снег', 'snow', true),
-        theme('Песок', 'sand', true),
-        theme('Мята', 'mint', true),
-        theme('Небо', 'sky', true)
+      stats: [
+        { numClass: 'stat__num stat__num--green', num: '2–3 %', cap: 'процессора у раскрытого острова над движущейся картинкой' },
+        { numClass: 'stat__num stat__num--green', num: '≈ 1 %', cap: 'процессора у свёрнутого острова' },
+        { numClass: 'stat__num stat__num--blue', num: 'до 20', cap: 'снимков фона в секунду, когда остров открыт' },
+        { numClass: 'stat__num stat__num--amber', num: '4,6→0', cap: 'снимков экрана в секунду над полноэкранной игрой' },
+        { numClass: 'stat__num stat__num--amber', num: '84→0', cap: 'перерисовок острова в секунду под музыку в игре' }
       ],
 
-      // ---- Персонажи и эмоции ----
-      characters: [
-        { name: 'Глаза' }, { name: 'Кот' }, { name: 'Призрак' }, { name: 'Робот' }, { name: 'Рыба' },
-        { name: 'Планета' }, { name: 'Слайм' }, { name: 'Пульс' }, { name: 'Кролик' }, { name: 'Сова' },
-        { name: 'Динозавр' }, { name: 'Звезда' }, { name: 'Облако' }, { name: 'Claude' }, { name: 'Claude Code' }
-      ],
-      emotions: [
-        { name: 'Влюблённость' }, { name: 'Злость' }, { name: 'Удивление' }, { name: 'Грусть' },
-        { name: 'Головокружение' }, { name: 'Смех' }, { name: 'Крутые очки' }
+      sources: [
+        { name: 'YouTube Music' }, { name: 'YouTube' }, { name: 'Spotify' }, { name: 'SoundCloud' },
+        { name: 'Deezer' }, { name: 'Apple Music' }, { name: 'Интернет-радио' }, { name: 'Свои файлы' }
       ],
 
-      // ---- Горячие клавиши ----
-      shortcuts: [
-        { action: 'Открыть остров', keys: 'Ctrl + Alt + O' },
-        { action: 'Показать или спрятать остров', keys: 'Ctrl + Alt + I' },
-        { action: 'Скриншот области', keys: 'Ctrl + Alt + S' },
-        { action: 'Начать или остановить запись экрана', keys: 'Ctrl + Alt + R' },
-        { action: 'Тёмная или светлая тема', keys: 'Ctrl + Alt + T' },
-        { action: 'Командная строка', keys: 'Alt + Space' }
+      widgetNames: [
+        'Музыка', 'Погода', 'Часы', 'Мировое время', 'Календарь', 'Месяц', 'Фото', 'Заметка',
+        'Список дел', 'Напоминания', 'Обратный отсчёт', 'Таймер', 'Секундомер', 'Не беспокоить',
+        'Калькулятор', 'Громкость', 'Приложения', 'Буфер обмена', 'Быстрые действия', 'Система',
+        'Процессы', 'Процессор', 'Видеокарта', 'Память', 'Диск', 'Сеть', 'Батарея', 'Вода',
+        'Дыхание', 'Луна'
+      ].map(name => ({ name })),
+
+      liveCards: [
+        { dot: 'dot dot--orange', title: 'План Claude Code на «Главной»', text: 'Когда Claude Code ведёт список задач, остров показывает его вживую: под текущим шагом бежит светлая полоска, у готового шага рисуется галочка, а «3/5» считает сделанное.' },
+        { dot: 'dot dot--rose', title: 'Стопка уведомлений', text: 'Сообщения, таймеры, загрузки и обновления складываются карточками на «Главной». Смахните карточку в сторону или нажмите, чтобы открыть то, что открывало уведомление.' },
+        { dot: 'dot dot--purple', title: 'Обложка — пластинка', text: 'Во вкладке «Музыка» и на виджете обложка крутится как винил, пока играет музыка. Кольцо вокруг показывает, сколько песни прошло, а середина — пауза и воспроизведение.' },
+        { dot: 'dot dot--violet', title: 'Желейные ползунки', text: 'Бегунок тянется за мышью на пружине, из него «выдувается» капля со значением, а за краями он встречает резину и отскакивает.' },
+        { dot: 'dot dot--blue', title: 'Резиновая подсветка вкладок', text: 'Одна подсветка переезжает к выбранной вкладке и по пути тянется как резина. Её можно протащить по вкладкам рукой.' },
+        { dot: 'dot dot--green', title: 'Бросок файла', text: 'Кружок «просыпается», когда файл рядом, и «глотает» его при броске. Сжатие в ZIP и конвертация показывают настоящий прогресс кольцом с процентами.' },
+        { dot: 'dot dot--pink', title: 'Жидкий «+»', text: 'Плюс в «Приложениях» выпускает капли: «Найти», «Файл», «Папка», «Загрузки». Каплю можно оттянуть на резинке.' },
+        { dot: 'dot dot--ice', title: 'Числа — скрабберы', text: 'Размер острова, скругление и сила волн — одна полоса с названием слева и значением справа. Тяните за любое место или жмите стрелки.' }
       ],
 
-      // ---- Какие данные уходят в сеть ----
+      fixCards: [
+        { dot: 'dot dot--rose', title: 'Память больше не растёт', text: 'Остров каждую секунду заново спрашивал у Windows звуковые устройства и не отпускал их. За минуту 2.0.0 оставлял 302 таких объекта, 2.0.1 держит один.' },
+        { dot: 'dot dot--purple', title: 'Караоке на любой письменности', text: 'Один край света бежит по всей строке, в том числе на китайском, японском и корейском. Строка, спетая дважды подряд, начинает свет заново.' },
+        { dot: 'dot dot--amber', title: 'Уведомления не сворачивают остров', text: 'Пока остров раскрыт, сообщение или «виджет убран — вернуть» приходит отдельным маленьким островком сбоку. Рядом с «Показать все» появилось «Очистить все».' },
+        { dot: 'dot dot--green', title: 'Уступает курсору в играх', text: 'Курсор, пролетающий по острову над другим окном, находит его прозрачным, и клики уходят окну под ним. Остров больше не отнимает у игры фокус.' },
+        { dot: 'dot dot--blue', title: 'Без скрытого PowerShell', text: 'Хуки Claude Code и Codex теперь запускает сам Atoll: примерно 0,3 с на событие вместо 1,6 с, и антивирусам жаловаться не на что.' },
+        { dot: 'dot dot--orange', title: 'Своё место для каждой программы', text: 'Передвиньте остров, пока программа впереди, и он запомнит место. Включается в Настройки → Поведение, по умолчанию выключено.' }
+      ],
+
+      versions: [
+        { num: '2.3.0', date: '1 декабря', text: 'Новый год: гирлянда, снег, питомцы в шапках. Виджеты в шести размерах, папка, сцены времён года.' },
+        { num: '2.2.0', date: '26 ноября', text: 'Три положения острова: у верха, сбоку и в панели задач. Остров не уходит за край экрана.' },
+        { num: '2.1.1', date: '24 ноября', text: 'Меньше нагрузки в полноэкранных играх: без снимков экрана и перерисовок.' },
+        { num: '2.1.0', date: '24 ноября', text: 'Плавное стекло, две новые темы и музыкальные сервисы прямо в островке.' },
+        { num: '2.0.1', date: '23 ноября', text: 'Исправлены утечка памяти, караоке и уведомления; остров перестал мешать играм.' },
+        { num: '2.0.0', date: '20 ноября', text: 'Больше 30 виджетов, ожившие пружинные анимации и план Claude Code на «Главной».' }
+      ],
+
       privacyRows: [
-        { feature: 'Погода', where: 'open-meteo.com', what: 'Город или координаты' },
-        { feature: 'Слова песен', where: 'lrclib.net', what: 'Название трека и исполнитель' },
-        { feature: 'Перевод в редакторе скриншотов', where: 'translate.googleapis.com', what: 'Распознанный текст, только когда вы нажали «Перевести»' },
-        { feature: 'Чат', where: 'сайт выбранного чата', what: 'То, что вы сами пишете' },
-        { feature: 'Календарь', where: 'ваша ICS-ссылка', what: '—' }
+        { feature: 'Погода', host: 'сервис погоды', what: 'Координаты города, который вы выбрали' },
+        { feature: 'Тексты песен', host: 'сервис текстов', what: 'Название песни и исполнитель' },
+        { feature: 'Музыка в островке', host: 'сайт выбранного сервиса', what: 'Ничего, пока вы не открыли сервис; вход ваш собственный' },
+        { feature: 'ИИ-ассистент', host: 'Gemini API', what: 'Ваши запросы, с вашим ключом; ключ хранится зашифрованным' },
+        { feature: 'Проверка обновлений', host: 'GitHub', what: 'Номер версии; установщик проверяется по контрольной сумме' },
+        { feature: 'Журнал и отчёты', host: 'никуда', what: 'Лежат у вас в %USERPROFILE%\\.atoll и не отправляются' }
       ],
 
-      // ---- Установка ----
       steps: [
-        { n: '1', title: 'Скачайте установщик', text: 'Откройте страницу релизов на GitHub и скачайте файл Atoll-…-setup.exe.' },
-        { n: '2', title: 'Запустите его', text: 'Программа ставится только для вас, без прав администратора, появляется в меню «Пуск» и по желанию запускается вместе с Windows.' },
-        { n: '3', title: 'Разрешите запуск один раз', text: 'Windows может показать синее окно «Защитила ваш компьютер», потому что у программы нет платного сертификата. Нажмите «Подробнее» и «Выполнить в любом случае».' }
+        { n: '1', title: 'Скачайте', text: 'Возьмите установщик или портативную версию на странице релиза.' },
+        { n: '2', title: 'Запустите', text: 'Остров появится у верха экрана. Правая кнопка — меню с положением, размером и настройками.' },
+        { n: '3', title: 'Настройте', text: 'Выберите вид, положение и виджеты. Что работает, а что нет, подскажет страница «Проверка».' }
       ],
 
-      // ---- Частые вопросы ----
+      requirements: [
+        { text: 'Windows 10 или 11' },
+        { text: 'Для стекла нужна видеокарта с поддержкой DirectX' },
+        { text: 'Claude Code и Codex подключаются через хуки, Atoll добавляет их сам' }
+      ],
+
+      lifecycle: [
+        { text: 'Обновления приходят сами; после обновления откроется список изменений' },
+        { text: 'Удаляется через «Параметры → Приложения»' },
+        { text: 'Настройки и журналы лежат в %USERPROFILE%\\.atoll' }
+      ],
+
       faq: [
-        { q: 'Синее окно «Windows защитила ваш компьютер»', a: 'Программа не подписана платным сертификатом. Нажмите «Подробнее», затем «Выполнить в любом случае». Это нужно сделать один раз.' },
-        { q: 'Остров не виден в игре', a: 'Так задумано. Включите игровой режим в настройках, чтобы видеть CPU, GPU и RAM или FPS. Поверх игр в «эксклюзивном полноэкранном» режиме ничего показать нельзя, переключите игру в «оконный без рамки».' },
-        { q: 'Острова нет на моих скриншотах', a: 'По умолчанию остров прячется от захвата экрана. В настройках поведения есть переключатель. Когда остров виден на скриншотах, матовое стекло становится сплошным.' },
-        { q: 'Не получается войти в Gemini или Claude через Google', a: 'Google иногда запрещает вход во встроенных окнах. Войдите по почте или откройте чат в обычном браузере кнопкой со стрелкой.' },
-        { q: 'Сочетание клавиш не работает', a: 'Скорее всего, сочетание уже занято другой программой. Причина записана в журнале ошибок: %LOCALAPPDATA%\\DynamicIsland\\log.txt.' }
+        { q: 'Windows пишет про SmartScreen. Это нормально?', a: 'Atoll бесплатный и с открытым кодом, у него нет платной подписи издателя, поэтому SmartScreen осторожничает. Нажмите «Подробнее» → «Выполнить в любом случае». Исходники и контрольные суммы на GitHub.' },
+        { q: 'Остров прячется в играх. Это баг?', a: 'Нет, так задумано: над полноэкранной игрой остров прячется или показывает FPS. Игры, где нужна пилюля FPS, выбираются в Настройки → Поведение.' },
+        { q: 'Острова не видно на скриншотах.', a: 'По умолчанию он скрыт от записи экрана. Если нужно, чтобы он попадал в кадр, это переключается в настройках; стекло при этом работает тоже.' },
+        { q: 'Снег нагружает компьютер.', a: 'Выберите «Лёгкий» снегопад или выключите Новый год: Настройки → Внешний вид → Новый год. С облегчённой графикой снега нет совсем.' },
+        { q: 'Сочетание Alt+Space не срабатывает.', a: 'Его можно сменить на Ctrl+Alt+Space или Ctrl+Shift+Space либо выключить: Настройки → Поведение.' }
       ]
     };
   }
 }
 </script>
 </body>
+
 </html>
